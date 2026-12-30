@@ -124,7 +124,9 @@ SteakTaunt = {
 
 		SendChatMessage(msg, channel)
 	end,
-	UnitGroupRoleAssigned = function(self, unit)
+	UnitGroupRolesAssigned = function(self, unit)
+		if not unit or unit == "none" or not UnitExists(unit) then return "none" end
+
 		local tank, healer, damager = UnitGroupRolesAssigned(unit)
 
 		return tank and "tank" or healer and "healer" or damager and "damager" or "none"
